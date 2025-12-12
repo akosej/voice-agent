@@ -1,0 +1,19 @@
+# Binaries
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binary
+*.test
+
+# Output
+voice-agent
+voice-agent.exe
+
+# Model files (descargar por separado)
+model/
+
+# IDE
+.vscode/
+.idea/

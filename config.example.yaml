@@ -1,0 +1,52 @@
+# Configuración del Agente de Voz
+# Copia este archivo a config.yaml y ajusta según tus necesidades
+
+# Configuración de Vosk
+vosk:
+  model_path: "./model"
+  sample_rate: 16000
+  server_url: "http://localhost:2700"
+
+# Configuración de Audio
+audio:
+  sample_rate: 16000
+  channels: 1  # mono
+  frames_per_buffer: 1024
+
+# Comandos personalizados
+commands:
+  # Navegador
+  - keywords: ["abrir navegador", "navegador", "chrome"]
+    action: "open_browser"
+    params:
+      url: "https://www.google.com"
+  
+  # Calculadora
+  - keywords: ["calculadora", "abrir calculadora"]
+    action: "open_app"
+    params:
+      app: "calc.exe"
+  
+  # Bloc de notas
+  - keywords: ["notepad", "bloc de notas", "abrir notepad"]
+    action: "open_app"
+    params:
+      app: "notepad.exe"
+  
+  # Tus comandos personalizados aquí
+  # - keywords: ["mi comando"]
+  #   action: "custom"
+  #   params:
+  #     script: "C:/mi_script.bat"
+
+# Configuración de logs
+logging:
+  level: "info"  # debug, info, warning, error
+  file: "./logs/voice-agent.log"
+  max_size_mb: 10
+
+# Configuración avanzada
+advanced:
+  enable_partial_results: true
+  min_confidence: 0.7
+  silence_timeout_ms: 2000
